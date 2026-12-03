@@ -1,12 +1,23 @@
 Lunduke's Linux Kernel (lunduke-linux-kernel)
 =============================================
 
-Metapackage for linux-image-7.3.6-lunduke (ABI lcos34, LCOS 1.1
+Metapackage for linux-image-7.3.7-lunduke (ABI lcos35, LCOS 1.1
 development). Recommends matching headers.
 
-lcos34: upstream Linux 7.3.6 (latest 7.3.y; 7.3 is expected to be the
-next LTS). New kernel release string 7.3.6-lunduke, so new package names
-(linux-image-7.3.6-lunduke, linux-headers-7.3.6-lunduke) that install
+lcos35: upstream Linux 7.3.7. New kernel release string 7.3.7-lunduke,
+so new package names (linux-image-7.3.7-lunduke,
+linux-headers-7.3.7-lunduke) that install beside 7.3.6-lunduke.
+7.3.7 reverts the nouveau gf100 vbios hang (003b27b62bc4) and the
+CS4208 quirk that matched unrelated machines (e391625fc71c), and
+includes the legacy VGA text fix and the NVIDIA Fermi copy-engine
+fix. No extra source patches. Config: lcos34 carried forward with
+make olddefconfig, plus F2FS (LCOS#162; xattr, POSIX ACL, security
+labels, compression), AMD SPI and serial-multi-instantiate for
+CS35L41 speaker amps, HID_UCLOGIC, the ChromeOS EC set (Framework
+and Chromebooks), the Senary Tech HDA codec, NVIDIA WMI EC
+backlight, Silead touchscreens, and CAN (LCOS#204). Userspace for
+F2FS is f2fs-tools (lcos-live package list; not this package).
+lcos34: upstream Linux 7.3.6. Kernel release 7.3.6-lunduke installs
 beside 7.2.15-lunduke. Config: lcos33 carried forward with make
 olddefconfig; every lcos30-lcos33 option is kept. No source patches.
 lcos31 to lcos33: see the metapackage description (apt show
@@ -25,7 +36,7 @@ LCOS 0.8 ISOs shipped 7.2.6-lcos12 (that config stays frozen). lcos13
 through lcos17 stay frozen. This metapackage is the lcos23
 revision of the same 7.2.6-lunduke image name. On older LCOS releases
 that still ship a Distro/Devuan kernel, install from the apt overlay,
-reboot, and pick 7.3.6-lunduke in GRUB (or set it once).
+reboot, and pick 7.3.7-lunduke in GRUB (or set it once).
 
   sudo apt update
   sudo apt install lunduke-linux-kernel

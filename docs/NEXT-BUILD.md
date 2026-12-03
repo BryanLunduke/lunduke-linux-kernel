@@ -2,15 +2,37 @@
 
 | Item | Value |
 |------|--------|
+| Version | `7.3.7-lcos35` (LCOS 1.1, in development) |
+| Upstream | Linux 7.3.7 (7.3.6 regressions reverted; 7.3 expected to be the next LTS) |
+| Config | `configs/lunduke-7.3.7-lcos35.config` |
+| Why | Move LCOS 1.1 off 7.3.6. 7.3.7 reverts the nouveau GM108/GP108 vbios hang and the over-broad CS4208 quirk, and carries the VGA text and NVIDIA Fermi fixes. Same lcos34 config, plus the editor's additions below |
+| Delta | `docs/config-lcos34-to-lcos35.diff` |
+| Build notes | `docs/lcos35-build.md` |
+| Base | lcos34 (`configs/lunduke-7.3.6-lcos34.config`, LCOS 1.1) |
+
+**lcos35 on lcos34.** New kernel release `7.3.7-lunduke` (package names change, installs beside 7.3.6-lunduke). No source patches: the nouveau vbios revert, the CS4208 quirk revert, the legacy VGA text fix and the NVIDIA Fermi fix are already in the 7.3.7 tarball. No Forced Rust. `CONFIG_LOCALVERSION="-lunduke"`. Every lcos34 option is kept. Plain `olddefconfig` onto 7.3.7 changes no feature symbol (toolchain probe lines differ on this builder; `OPENSSL_SUPPORTS_ML_DSA` was removed upstream). Then the additions, and `olddefconfig` again:
+
+- `F2FS_FS=m` with `F2FS_FS_XATTR`, `F2FS_FS_POSIX_ACL`, `F2FS_FS_SECURITY`, `F2FS_FS_COMPRESSION` (all y; LCOS#162). Compression algorithms LZO, LZ4, LZ4HC and ZSTD default y. `LZ4HC_COMPRESS=m` is the only new compressor; LZO, LZ4 and ZSTD were already built in.
+- `SPI_MEM=y`, `SPI_AMD=m`, `SERIAL_MULTI_INSTANTIATE=m`. `SND_HDA_SCODEC_CS35L41_SPI` was already m.
+- `HID_UCLOGIC=m`, `TOUCHSCREEN_SILEAD=m`, `SND_HDA_CODEC_SENARYTECH=m`, `NVIDIA_WMI_EC_BACKLIGHT=m`.
+- ChromeOS EC: `CROS_EC_LPC`, `CROS_KBD_LED_BACKLIGHT`, `MFD_CROS_EC_DEV`, `CROS_EC_SYSFS`, `CROS_EC_DEBUGFS`, `CROS_EC_CHARDEV`, `CROS_EC_SENSORHUB`, `SENSORS_CROS_EC` (there is no `CROS_EC_HWMON` symbol; the module is `cros_ec_hwmon`), `CROS_USBPD_NOTIFY`, `CROS_USBPD_LOGGER`, `CHARGER_CROS_USBPD`, `CHARGER_CROS_CONTROL` (there is no `CROS_CHARGE_CONTROL` symbol; the module is `cros_charge-control`), `CROS_EC_TYPEC`, `CROS_TYPEC_SWITCH`, `CHROMEOS_ACPI`, `CHROMEOS_TBMC`, all m. `CHROME_PLATFORMS` was already y, `CROS_EC` and `CHROMEOS_LAPTOP` were already m. `olddefconfig` also turns on the `MFD_CROS_EC_DEV` defaults `CROS_EC_LIGHTBAR`, `CHARGER_CROS_PCHG`, `CROS_EC_UCSI` and `LEDS_CROS_EC` (m) and selects `CROS_EC_TYPEC_ALTMODES=y`. F2FS defaults `F2FS_STAT_FS` and `F2FS_IOSTAT` come on too.
+- CAN (LCOS#204): `CAN`, `CAN_RAW`, `CAN_BCM`, `CAN_GW`, `CAN_DEV`, `CAN_VCAN`, `CAN_SLCAN`, `CAN_GS_USB`, `CAN_PEAK_USB`, `CAN_KVASER_USB`, `CAN_8DEV_USB`, `CAN_MCP251X` all m. SPI is already y, so MCP251X is included. `CAN_NETLINK` and `CAN_CALC_BITTIMING` are bools and are y.
+
+lcos-live still has to seed these debs and add `f2fs-tools` to the package lists. That is a follow-up, not this tree. This VM's `bindeb-pkg` (`JOBS=3`, about 25 minutes) produced 1194 modules; `/boot/config` matches the committed config. SHA256s are in `docs/lcos35-build.md`.
+
+## Previous: 7.3.6-lcos34
+
+| Item | Value |
+|------|--------|
 | Version | `7.3.6-lcos34` (LCOS 1.1, in development) |
-| Upstream | Linux 7.3.6 (latest 7.3.y; 7.3 expected to be the next LTS) |
+| Upstream | Linux 7.3.6 (latest 7.3.y at the time; 7.3 expected to be the next LTS) |
 | Config | `configs/lunduke-7.3.6-lcos34.config` |
 | Why | Move LCOS 1.1 to the 7.3 series (editor 2026-11-27). Config-only: lcos33 carried forward with `make olddefconfig`, plus the editor's 7.3 new-hardware picks |
 | Delta | `docs/config-lcos33-to-lcos34.diff` |
 | Build notes | `docs/lcos34-build.md` |
 | Base | lcos33 (`configs/lunduke-7.2.15-lcos33.config`, LCOS 1.0.1) |
 
-**lcos34 on lcos33.** New kernel release `7.3.6-lunduke` (package names change, installs beside 7.2.15-lunduke). No source patches. No Forced Rust. `CONFIG_LOCALVERSION="-lunduke"`. Every lcos30–lcos33 option is kept; new 7.3 options take upstream defaults (`DRM_AMD_DC_DCE=y` keeps legacy Radeon display), plus the editor's twelve 7.3 new-hardware picks (RTL8922DE Wi-Fi 7, AW88399 Legion speakers, SOF AMD ACP7X, AMD SFH tablet mode, Yoga Book 9 dock, AMD PMF util, MSI Claw, HyperX, SteelSeries, LeapRAID, NXP IW61x, Morse Micro HaLow). `PROC_SYSCTL` is folded into `SYSCTL` upstream. Box compile (2026-11-27): 1153 modules, QEMU q35 TCG SeaBIOS and OVMF boot `7.3.6-lunduke` `#lcos34`. 7.3 `bindeb-pkg` needs `libdw-dev` on the builder. SHA256s are in `docs/lcos34-build.md`.
+**lcos34 on lcos33.** New kernel release `7.3.6-lunduke` (package names change, installs beside 7.2.15-lunduke). No source patches. No Forced Rust. `CONFIG_LOCALVERSION="-lunduke"`. Every lcos30–lcos33 option is kept; new 7.3 options take upstream defaults (`DRM_AMD_DC_DCE=y` keeps legacy Radeon display), plus the editor's twelve 7.3 new-hardware picks (RTL8922DE Wi-Fi 7, AW88399 Legion speakers, SOF AMD ACP7X, AMD SFH tablet mode, Yoga Book 9 dock, AMD PMF util, MSI Claw, HyperX, SteelSeries, LeapRAID, NXP IW61x, Morse Micro HaLow). `PROC_SYSCTL` is folded into `SYSCTL` upstream. Box compile (2026-11-27): 1153 modules, QEMU q35 TCG SeaBIOS and OVMF boot `7.3.6-lunduke` `#lcos34`. 7.3 `bindeb-pkg` needs `libdw-dev` on the builder. SHA256s are in `docs/lcos34-build.md`. This lcos34 option set was carried into `configs/lunduke-7.3.7-lcos35.config`.
 
 ## Previous: 7.2.15-lcos33
 
