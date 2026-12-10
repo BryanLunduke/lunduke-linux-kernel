@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Build Lunduke's Linux Kernel debs from upstream kernel.org sources.
-# Config revision 7.3.7-lcos35 (LCOS 1.1) (keep -j modest on the LCOS shared builder; ~16G RAM).
+# Config revision 7.3.8-lcos36 (LCOS 1.1) (keep -j modest on the LCOS shared builder; ~16G RAM).
 set -euo pipefail
 
-VERSION="${VERSION:-7.3.7}"
-KDEB_PKGVERSION="${KDEB_PKGVERSION:-${VERSION}-lcos35}"
+VERSION="${VERSION:-7.3.8}"
+KDEB_PKGVERSION="${KDEB_PKGVERSION:-${VERSION}-lcos36}"
 # Flavor string stored in Kconfig only. Do NOT also export LOCALVERSION to make —
-# that would append a second "-lunduke" (ABI becomes 7.3.7-lunduke-lunduke).
+# that would append a second "-lunduke" (ABI becomes 7.3.8-lunduke-lunduke).
 FLAVOR_LOCALVERSION="${FLAVOR_LOCALVERSION:--lunduke}"
 JOBS="${JOBS:-3}"
 SRC_DIR="${SRC_DIR:-linux-${VERSION}}"
-CONFIG_IN="${CONFIG_IN:-$(cd "$(dirname "$0")/.." && pwd)/configs/lunduke-${VERSION}-lcos35.config}"
+CONFIG_IN="${CONFIG_IN:-$(cd "$(dirname "$0")/.." && pwd)/configs/lunduke-${VERSION}-lcos36.config}"
 
 if [[ ! -d "$SRC_DIR" ]]; then
   echo "Missing $SRC_DIR — download from https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${VERSION}.tar.xz and unpack here." >&2
