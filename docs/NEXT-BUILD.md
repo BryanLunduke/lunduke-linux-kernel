@@ -2,6 +2,20 @@
 
 | Item | Value |
 |------|--------|
+| Version | `7.3.8-lcos36` (LCOS 1.1, in development) |
+| Upstream | Linux 7.3.8 (7.3.y stable update, released 2026-12-06) |
+| Config | `configs/lunduke-7.3.8-lcos36.config` |
+| Why | Editor 2026-12-09: move LCOS 1.1 to the latest 7.3.y stable. 742 upstream fixes, including KEYS, Bluetooth, ext4, smb, BPF and mm memory-safety fixes. Same lcos35 options |
+| Delta | `docs/config-lcos35-to-lcos36.diff` |
+| Build notes | `docs/lcos36-build.md` |
+| Base | lcos35 (`configs/lunduke-7.3.7-lcos35.config`, LCOS 1.1) |
+
+**lcos36 on lcos35.** New kernel release `7.3.8-lunduke` (package names change, installs beside 7.3.7-lunduke). No source patches. No Forced Rust. `CONFIG_LOCALVERSION="-lunduke"`. Plain `olddefconfig` onto 7.3.8: `listnewconfig` empty, no `=y`/`=m` option changed, `PHY_GOOGLE_USB` (off) left the tree, and the toolchain probe lines moved to this Debian builder. SHA256s and the module count are in `docs/lcos36-build.md`.
+
+## Previous: 7.3.7-lcos35
+
+| Item | Value |
+|------|--------|
 | Version | `7.3.7-lcos35` (LCOS 1.1, in development) |
 | Upstream | Linux 7.3.7 (7.3.6 regressions reverted; 7.3 expected to be the next LTS) |
 | Config | `configs/lunduke-7.3.7-lcos35.config` |
