@@ -38,4 +38,19 @@ Hardware fixes that matter for LCOS: i915 Panther Lake Type-C/eDP and PSR fixes;
 
 Built with `scripts/build-lunduke-kernel.sh` (`bindeb-pkg`) from the kernel.org 7.3.8 tarball on the LCOS box (Debian trixie, Debian GCC 14.2.0-19, binutils 2.44, pahole 1.30). Build deps added on this builder: flex, bison, libelf-dev, libdw-dev, debhelper, rsync, cpio, dwarves.
 
-BUILD_RESULTS_PLACEHOLDER
+`JOBS=5`, about 16 minutes (22:52–23:08 CT, 2026-12-09) on this 8-core / 15 GiB VM. No OOM. Build log ends `EXIT 0`.
+
+**1194 modules** (lcos35: 1194). The module file list is identical to lcos35's. Modules are uncompressed, as before. `uname -r` is `7.3.8-lunduke`, `uname -v` starts `#lcos36`. `/boot/config-7.3.8-lunduke` in the image deb is byte-identical to `configs/lunduke-7.3.8-lcos36.config`.
+
+| Deb | SHA256 |
+|-----|--------|
+| `linux-image-7.3.8-lunduke_7.3.8-lcos36_amd64.deb` | `1279c750d8da19e88498e832fd8e77db6ff4fb3b2db8c31005cd1264a69a8c2e` |
+| `linux-headers-7.3.8-lunduke_7.3.8-lcos36_amd64.deb` | `19942165fa9600418f3fe6536847f9507efe7672d0cb1e9d99edf05065edbcb3` |
+| `linux-libc-dev_7.3.8-lcos36_amd64.deb` | `c876bc084fb2ca452fdadb55ede6ace8b43ec66f84db7c8ba130b3defe655325` |
+| `lunduke-linux-kernel_7.3.8-lcos36_all.deb` | `4f835e09e839532b80b48a1e782f56a86a7c06af2d577b119742543479c2d3cb` |
+
+## Smoke test
+
+QEMU q35, TCG only (no KVM), SeaBIOS, 1 GiB, `vmlinuz-7.3.8-lunduke` from the image deb with a busybox initramfs. Booted to the initramfs shell in about 2 seconds and printed `uname -r` = `7.3.8-lunduke`, `#lcos36 SMP PREEMPT_DYNAMIC`, then powered off cleanly.
+
+Not done here: real hardware, LCOS install/upgrade, ISO. Seeding these debs into lcos-live is a follow-up.
