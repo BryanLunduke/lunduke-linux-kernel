@@ -2,6 +2,20 @@
 
 | Item | Value |
 |------|--------|
+| Version | `7.3.8-lcos37` (LCOS 1.1, in development) |
+| Upstream | Linux 7.3.8 (same as lcos36) |
+| Config | `configs/lunduke-7.3.8-lcos37.config` |
+| Why | LCOS#217: VeraCrypt/TrueCrypt containers that use RIPEMD-160 fail through tcplay and cryptsetup tcrypt because the hash was not built |
+| Delta | `docs/config-lcos36-to-lcos37.diff` (one line) |
+| Build notes | `docs/lcos37-build.md` |
+| Base | lcos36 (`configs/lunduke-7.3.8-lcos36.config`, LCOS 1.1) |
+
+**lcos37 on lcos36.** Same kernel release `7.3.8-lunduke`, so package names are unchanged and version `7.3.8-lcos37` replaces `7.3.8-lcos36`. The only change is `CONFIG_CRYPTO_RMD160=m` (module `rmd160`); it sticks after `make olddefconfig`, which changes nothing else. No source patches. No Forced Rust.
+
+## Previous: 7.3.8-lcos36
+
+| Item | Value |
+|------|--------|
 | Version | `7.3.8-lcos36` (LCOS 1.1, in development) |
 | Upstream | Linux 7.3.8 (7.3.y stable update, released 2026-12-06) |
 | Config | `configs/lunduke-7.3.8-lcos36.config` |
