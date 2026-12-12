@@ -21,7 +21,7 @@ Apt overlay: `https://lcos.lunduke.com/apt` (suite `excalibur`, component `main`
 |-------|-------|
 | Upstream | Linux **7.3.8** ([kernel.org](https://www.kernel.org/)) |
 | Flavor / LOCALVERSION | `-lunduke` |
-| Package version | **7.3.8-lcos36** (LCOS 1.1, in development) |
+| Package version | **7.3.8-lcos37** (LCOS 1.1, in development) |
 | Metapackage | `lunduke-linux-kernel` |
 | Image | `linux-image-7.3.8-lunduke` |
 | Headers | `linux-headers-7.3.8-lunduke` |
@@ -30,7 +30,8 @@ LCOS 1.0.1 ships **7.2.15-lcos33** (`configs/lunduke-7.2.15-lcos33.config`); tha
 
 ## What this repo contains
 
-- `configs/lunduke-7.3.8-lcos36.config` — current Kconfig for LCOS 1.1 (in development): Linux 7.3.8 stable update, lcos35 carried forward with `make olddefconfig` and no option changes (only `PHY_GOOGLE_USB`, which was off, left the tree, plus toolchain probe lines); see `docs/lcos36-build.md` and `docs/config-lcos35-to-lcos36.diff`
+- `configs/lunduke-7.3.8-lcos37.config` — current Kconfig for LCOS 1.1 (in development): the lcos36 config plus `CONFIG_CRYPTO_RMD160=m` (RIPEMD-160, so VeraCrypt/TrueCrypt containers open through tcplay and cryptsetup tcrypt) and nothing else; see `docs/lcos37-build.md` and `docs/config-lcos36-to-lcos37.diff`
+- `configs/lunduke-7.3.8-lcos36.config` — previous Kconfig for LCOS 1.1 (in development): Linux 7.3.8 stable update, lcos35 carried forward with `make olddefconfig` and no option changes (only `PHY_GOOGLE_USB`, which was off, left the tree, plus toolchain probe lines); see `docs/lcos36-build.md` and `docs/config-lcos35-to-lcos36.diff`
 - `configs/lunduke-7.3.7-lcos35.config` — previous Kconfig for LCOS 1.1 (in development): Linux 7.3.7, lcos34 carried forward with `make olddefconfig` (no functional Kconfig change in the point release), plus F2FS (LCOS#162), AMD SPI / CS35L41 serial-multi-instantiate, HID_UCLOGIC, the ChromeOS EC set, Senary Tech HDA, NVIDIA WMI EC backlight, Silead, and CAN (LCOS#204); see `docs/lcos35-build.md` and `docs/config-lcos34-to-lcos35.diff`
 - `configs/lunduke-7.3.6-lcos34.config` — previous Kconfig for LCOS 1.1: Linux 7.3.6, lcos33 carried forward with `make olddefconfig`, every lcos30–lcos33 option kept, new 7.3 options at upstream defaults plus the editor's twelve 7.3 new-hardware picks; see `docs/lcos34-build.md` and `docs/config-lcos33-to-lcos34.diff`
 - `configs/lunduke-7.2.15-lcos33.config` — frozen Kconfig shipped on LCOS 1.0.1: lcos32 + in-kernel WireGuard, IPv6 policy routing (MULTIPLE_TABLES + SUBTREES), OpenVPN Data Channel Offload, IPv4 IPsec ESP/AH, FQ and CAKE, Ralink rt2x00 including RT73USB (LCOS#194) plus RT2800/RT2500/RT2400 USB and PCI, ATH5K, Atheros L1C/L1E, VMware balloon, Corsair/Razer/Glorious/Plantronics HID, VLAN/macvlan/ipvlan, Samsung Galaxy Book, MSI WMI platform, and TUXEDO/Uniwill; see `docs/lcos33-build.md`
