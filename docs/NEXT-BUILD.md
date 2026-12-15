@@ -2,6 +2,20 @@
 
 | Item | Value |
 |------|--------|
+| Version | `7.3.8-lcos38` (LCOS 1.1, in development); metapackage `7.3.8-lcos38.1` |
+| Upstream | Linux 7.3.8 (same as lcos36/lcos37) |
+| Config | `configs/lunduke-7.3.8-lcos38.config` |
+| Why | Hardware enablement round (editor 2026-12-15): CS42L43 pinctrl/SPI for the XPS 13 plus the consumer-hardware gaps found against Ubuntu, Fedora and Debian |
+| Delta | `docs/config-lcos37-to-lcos38.diff`; fragment `docs/lcos38-candidates.config` (391 lines) |
+| Build notes | `docs/lcos38-build.md` |
+| Base | lcos37 (`configs/lunduke-7.3.8-lcos37.config`, LCOS 1.1) |
+
+**lcos38 on lcos37.** Same kernel release `7.3.8-lunduke`, so package names are unchanged and version `7.3.8-lcos38` replaces `7.3.8-lcos37`. All 391 fragment lines stick after `make olddefconfig`; 30 helper symbols follow as selects/defaults. No source patches. No Forced Rust.
+
+## Previous: 7.3.8-lcos37
+
+| Item | Value |
+|------|--------|
 | Version | `7.3.8-lcos37` (LCOS 1.1, in development) |
 | Upstream | Linux 7.3.8 (same as lcos36) |
 | Config | `configs/lunduke-7.3.8-lcos37.config` |

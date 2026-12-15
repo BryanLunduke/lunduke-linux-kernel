@@ -1,18 +1,28 @@
 Package: lunduke-linux-kernel
-Version: 7.3.8-lcos37.1
+Version: 7.3.8-lcos38.1
 Section: metapackages
 Priority: optional
 Architecture: all
 Installed-Size: 28
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
-Depends: linux-image-7.3.8-lunduke (= 7.3.8-lcos37)
-Recommends: linux-headers-7.3.8-lunduke (= 7.3.8-lcos37)
+Depends: linux-image-7.3.8-lunduke (= 7.3.8-lcos38)
+Recommends: linux-headers-7.3.8-lunduke (= 7.3.8-lcos38)
 Description: Lunduke's Linux Kernel for LCOS
- Lunduke's Linux Kernel — LCOS kernel package (ABI lcos37).
+ Lunduke's Linux Kernel — LCOS kernel package (ABI lcos38).
  .
  Installs linux-image-7.3.8-lunduke. Headers are recommended for
  building out-of-tree modules.
+ .
+ lcos38 (LCOS 1.1 development) is a hardware enablement round on
+ the same Linux 7.3.8. It turns on the Cirrus CS42L43 pinctrl and SPI
+ drivers (Dell XPS 13 woofer amps), CS35L56 over I2C and the SDCA
+ class driver, Intel IPU7 cameras with the LJCA/USBIO bridges, AMD
+ ISP4 cameras and the XDNA NPU, more laptop platform drivers (Lenovo
+ WMI, TUXEDO, Huawei, Surface, ChromeOS EC, handhelds, x86 tablets),
+ EXTCON, PWM, GPIO keys and LEDs, PCIe AER/DPC, i2c-dev, NTSYNC,
+ HID vendor and sensor drivers, and more USB-C, storage, Wi-Fi and
+ Ethernet drivers. 391 config lines, no source patches.
  .
  lcos37 (LCOS 1.1 development) adds RIPEMD-160 (CONFIG_CRYPTO_RMD160=m,
  module rmd160) so VeraCrypt and TrueCrypt containers that use the
