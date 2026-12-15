@@ -1,5 +1,5 @@
 Package: lunduke-linux-kernel
-Version: 7.3.8-lcos37
+Version: 7.3.8-lcos37.1
 Section: metapackages
 Priority: optional
 Architecture: all
@@ -7,7 +7,7 @@ Installed-Size: 28
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
 Depends: linux-image-7.3.8-lunduke (= 7.3.8-lcos37)
-Recommends: linux-headers-7.3.8-lunduke (= 7.3.8-lcos36)
+Recommends: linux-headers-7.3.8-lunduke (= 7.3.8-lcos37)
 Description: Lunduke's Linux Kernel for LCOS
  Lunduke's Linux Kernel — LCOS kernel package (ABI lcos37).
  .
