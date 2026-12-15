@@ -21,7 +21,7 @@ Apt overlay: `https://lcos.lunduke.com/apt` (suite `excalibur`, component `main`
 |-------|-------|
 | Upstream | Linux **7.3.8** ([kernel.org](https://www.kernel.org/)) |
 | Flavor / LOCALVERSION | `-lunduke` |
-| Package version | **7.3.8-lcos37** (LCOS 1.1, in development) |
+| Package version | **7.3.8-lcos38** (LCOS 1.1, in development) |
 | Metapackage | `lunduke-linux-kernel` |
 | Image | `linux-image-7.3.8-lunduke` |
 | Headers | `linux-headers-7.3.8-lunduke` |
@@ -30,7 +30,8 @@ LCOS 1.0.1 ships **7.2.15-lcos33** (`configs/lunduke-7.2.15-lcos33.config`); tha
 
 ## What this repo contains
 
-- `configs/lunduke-7.3.8-lcos37.config` — current Kconfig for LCOS 1.1 (in development): the lcos36 config plus `CONFIG_CRYPTO_RMD160=m` (RIPEMD-160, so VeraCrypt/TrueCrypt containers open through tcplay and cryptsetup tcrypt) and nothing else; see `docs/lcos37-build.md` and `docs/config-lcos36-to-lcos37.diff`
+- `configs/lunduke-7.3.8-lcos38.config` — current Kconfig for LCOS 1.1 (in development): the lcos37 config plus a 391-line hardware enablement fragment (`docs/lcos38-candidates.config`): Cirrus CS42L43 pinctrl/SPI and CS35L56 I2C (Dell XPS 13 audio), SDCA class, Intel IPU7 and AMD ISP4 cameras, AMD XDNA NPU, laptop platform/HID/sensor drivers, EXTCON/PWM/GPIO keys, PCIe AER/DPC, i2c-dev, NTSYNC, USB-C, Wi-Fi and Ethernet drivers; see `docs/lcos38-build.md` and `docs/config-lcos37-to-lcos38.diff`
+- `configs/lunduke-7.3.8-lcos37.config` — previous Kconfig for LCOS 1.1 (in development): the lcos36 config plus `CONFIG_CRYPTO_RMD160=m` (RIPEMD-160, so VeraCrypt/TrueCrypt containers open through tcplay and cryptsetup tcrypt) and nothing else; see `docs/lcos37-build.md` and `docs/config-lcos36-to-lcos37.diff`
 - `configs/lunduke-7.3.8-lcos36.config` — previous Kconfig for LCOS 1.1 (in development): Linux 7.3.8 stable update, lcos35 carried forward with `make olddefconfig` and no option changes (only `PHY_GOOGLE_USB`, which was off, left the tree, plus toolchain probe lines); see `docs/lcos36-build.md` and `docs/config-lcos35-to-lcos36.diff`
 - `configs/lunduke-7.3.7-lcos35.config` — previous Kconfig for LCOS 1.1 (in development): Linux 7.3.7, lcos34 carried forward with `make olddefconfig` (no functional Kconfig change in the point release), plus F2FS (LCOS#162), AMD SPI / CS35L41 serial-multi-instantiate, HID_UCLOGIC, the ChromeOS EC set, Senary Tech HDA, NVIDIA WMI EC backlight, Silead, and CAN (LCOS#204); see `docs/lcos35-build.md` and `docs/config-lcos34-to-lcos35.diff`
 - `configs/lunduke-7.3.6-lcos34.config` — previous Kconfig for LCOS 1.1: Linux 7.3.6, lcos33 carried forward with `make olddefconfig`, every lcos30–lcos33 option kept, new 7.3 options at upstream defaults plus the editor's twelve 7.3 new-hardware picks; see `docs/lcos34-build.md` and `docs/config-lcos33-to-lcos34.diff`
