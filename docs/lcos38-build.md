@@ -24,4 +24,17 @@ Firmware note: the Ryzen AI NPU revision 17f0_20 needs `amdnpu/17f0_20/npu.sbin`
 
 ## Build
 
-(results added after the build)
+`scripts/build-lunduke-kernel.sh` (`bindeb-pkg`) on the LCOS box (Debian trixie, Debian GCC 14.2.0-19), `JOBS=5`, with `DEBFULLNAME="Lunduke Journal"` and `DEBEMAIL=bryan@lunduke.com` so the generated debian/changelog trailer reads `-- Lunduke Journal <bryan@lunduke.com>`. 16:03:06 to 16:23:38 CT on 2026-12-15 (20.5 minutes; lcos37 took 18). Build log ends `EXIT 0`. The kernel's olddefconfig printed "No change to .config", and `/boot/config-7.3.8-lunduke` in the image deb is byte-identical to the committed config.
+
+**1561 modules** (lcos37: 1195): 368 new .ko files; `regmap-i2c.ko` and `mfd-core.ko` are gone because REGMAP_I2C and MFD_CORE are now built in (selected =y). Installed module size 173.1 MB (lcos37: 161.1 MB, +12.1 MB / +7.5%); vmlinuz 17,520,128 bytes (lcos37: 17,384,960).
+
+Checked in the image deb: `drivers/spi/spi-cs42l43.ko`, `drivers/pinctrl/cirrus/pinctrl-cs42l43.ko`, `sound/soc/codecs/snd-soc-cs35l56-i2c.ko`, `sound/soc/sdca/snd-soc-sdca-class.ko`, `sound/soc/sdca/snd-soc-sdca-class-function.ko` and `drivers/mfd/cs42l43-i2c.ko` are present and in `modules.dep`; `modinfo spi_cs42l43` shows vermagic `7.3.8-lunduke SMP preempt mod_unload`, alias `platform:cs42l43-spi`.
+
+| Deb | SHA256 |
+|-----|--------|
+| `linux-image-7.3.8-lunduke_7.3.8-lcos38_amd64.deb` | `0aec002701226ff26371cd7c87f49a01576707576286e27c79f54e435ae3c15e` |
+| `linux-headers-7.3.8-lunduke_7.3.8-lcos38_amd64.deb` | `771939331596e6e432eab69452df588f7d511f1b0c57f4ce5579d2fff07b5a3c` |
+| `linux-libc-dev_7.3.8-lcos38_amd64.deb` | `b97b2aa03091d55bf470d9efce418b2e12b0486d29ed6c4b6a5dfb0af110ae98` |
+| `lunduke-linux-kernel_7.3.8-lcos38.1_all.deb` | `2b880af98d254806e2d300081801ca4fbf52a8e8f5c5e39a0920d89a0500d0c0` |
+
+Not tested: boot, real hardware (XPS 13 audio, IPU7 cameras), LCOS install/upgrade, ISO. Seeding into lcos-live is a follow-up after the editor approves.
