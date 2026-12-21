@@ -1,9 +1,13 @@
 Lunduke's Linux Kernel (lunduke-linux-kernel)
 =============================================
 
-Metapackage for linux-image-7.3.8-lunduke (ABI lcos38, LCOS 1.1
+Metapackage for linux-image-7.3.8-lunduke (ABI lcos39, LCOS 1.1
 development). Recommends matching headers.
 
+lcos39: same upstream Linux 7.3.8 as lcos38, plus CONFIG_ZSWAP=y (LCOS#218),
+off by default (ZSWAP_DEFAULT_ON not set); enable with zswap.enabled=1 on the
+kernel command line. CONFIG_ZSMALLOC goes from m to y (selected by zswap).
+No other config change, no source patches.
 lcos38: same upstream Linux 7.3.8, plus a hardware enablement round
 (391 config lines: CS42L43 pinctrl/SPI, CS35L56 I2C, SDCA class, IPU7,
 AMD ISP4 and XDNA, laptop platform, HID, USB-C, Wi-Fi and Ethernet
