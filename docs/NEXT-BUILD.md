@@ -2,6 +2,20 @@
 
 | Item | Value |
 |------|--------|
+| Version | `7.3.8-lcos39` (LCOS 1.1, in development); metapackage `7.3.8-lcos39` |
+| Upstream | Linux 7.3.8 (same as lcos36/lcos37/lcos38) |
+| Config | `configs/lunduke-7.3.8-lcos39.config` |
+| Why | LCOS#218: zswap support requested for low-RAM systems, where it works together with a swap file or partition |
+| Delta | `docs/config-lcos38-to-lcos39.diff` |
+| Build notes | `docs/lcos39-build.md` |
+| Base | lcos38 (`configs/lunduke-7.3.8-lcos38.config`, LCOS 1.1) |
+
+**lcos39 on lcos38.** Same kernel release `7.3.8-lunduke`, so package names are unchanged and version `7.3.8-lcos39` replaces `7.3.8-lcos38`. The only requested change is `CONFIG_ZSWAP=y`. `ZSWAP_DEFAULT_ON` stays off, so zswap is opt-in with `zswap.enabled=1`. `make olddefconfig` keeps it and adds the ZSWAP sub-options at their upstream defaults (`ZSWAP_SHRINKER_DEFAULT_ON` off, default compressor LZO) and moves `CONFIG_ZSMALLOC` from m to y, because built-in zswap selects it. No source patches. No Forced Rust.
+
+## Previous: 7.3.8-lcos38
+
+| Item | Value |
+|------|--------|
 | Version | `7.3.8-lcos38` (LCOS 1.1, in development); metapackage `7.3.8-lcos38.1` |
 | Upstream | Linux 7.3.8 (same as lcos36/lcos37) |
 | Config | `configs/lunduke-7.3.8-lcos38.config` |
