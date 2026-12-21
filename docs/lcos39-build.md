@@ -33,3 +33,18 @@ Delta from lcos38:
 Not built yet. No kernel debs were built for this PR; build results, module counts and SHA256s go here after the build.
 
 Not tested: boot, zswap behaviour, real hardware, LCOS install/upgrade, ISO.
+
+## virtio-vsock for Parallels Tools (LCOS#92)
+
+Why (LCOS#92): Parallels Tools shared folders and clipboard fail with "Failed to connect to VSOCK". Parallels Desktop 26.1 and later uses the kernel's virtio-vsock transport, `vmw_vsock_virtio_transport.ko`, which is built by `CONFIG_VIRTIO_VSOCKETS`. It was not set in lcos37, lcos38 or lcos39, even though `CONFIG_VSOCKETS=m` and `CONFIG_VIRTIO_VSOCKETS_COMMON=m` were already enabled. Dev/test only, like the rest of lcos39.
+
+Change: in `configs/lunduke-7.3.8-lcos39.config`,
+
+```diff
+-# CONFIG_VIRTIO_VSOCKETS is not set
++CONFIG_VIRTIO_VSOCKETS=m
+```
+
+Check: `make olddefconfig` on the upstream Linux 7.3.8 tree (tarball sha256 `92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec`) keeps `CONFIG_VIRTIO_VSOCKETS=m`. The only other difference from the committed config is `CONFIG_PAHOLE_VERSION` (130 -> 0, because pahole is not installed on the checking box), the same probe line seen for the zswap change. Comparing olddefconfig output before and after the edit shows only the `VIRTIO_VSOCKETS` line. `listnewconfig` is empty. `docs/config-lcos38-to-lcos39.diff` now includes this line. The version strings stay `7.3.8-lcos39`, because lcos39 is not built yet.
+
+Not built yet. Not tested: the module loading, Parallels shared folders or clipboard, boot.
