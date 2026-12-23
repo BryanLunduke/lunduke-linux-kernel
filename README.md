@@ -11,7 +11,7 @@ sudo apt update
 sudo apt install lunduke-linux-kernel
 ```
 
-On LCOS 0.7 this is already the default. On older releases, reboot and pick **7.3.8-lunduke** in GRUB (the Distro kernel stays installed).
+On LCOS 0.7 this is already the default. On older releases, reboot and pick **7.3.10-lunduke** in GRUB (the Distro kernel stays installed).
 
 Apt overlay: `https://lcos.lunduke.com/apt` (suite `excalibur`, component `main`).
 
@@ -19,18 +19,19 @@ Apt overlay: `https://lcos.lunduke.com/apt` (suite `excalibur`, component `main`
 
 | Field | Value |
 |-------|-------|
-| Upstream | Linux **7.3.8** ([kernel.org](https://www.kernel.org/)) |
+| Upstream | Linux **7.3.10** LTS ([kernel.org](https://www.kernel.org/)) |
 | Flavor / LOCALVERSION | `-lunduke` |
-| Package version | **7.3.8-lcos39** (LCOS 1.1, in development) |
+| Package version | **7.3.10-lcos40** (LCOS 1.1, in development) |
 | Metapackage | `lunduke-linux-kernel` |
-| Image | `linux-image-7.3.8-lunduke` |
-| Headers | `linux-headers-7.3.8-lunduke` |
+| Image | `linux-image-7.3.10-lunduke` |
+| Headers | `linux-headers-7.3.10-lunduke` |
 
 LCOS 1.0.1 ships **7.2.15-lcos33** (`configs/lunduke-7.2.15-lcos33.config`); that config is frozen.
 
 ## What this repo contains
 
-- `configs/lunduke-7.3.8-lcos39.config` — current Kconfig for LCOS 1.1 (in development): the lcos38 config plus `CONFIG_ZSWAP=y` (compressed cache for swap pages, LCOS#218), off by default (`ZSWAP_DEFAULT_ON` not set, opt in with `zswap.enabled=1`), with the upstream default compressor lzo and `CONFIG_ZSMALLOC` moved from m to y because built-in zswap selects it, plus `CONFIG_VIRTIO_VSOCKETS=m` (virtio transport for Virtual Sockets, module `vmw_vsock_virtio_transport`, for Parallels Tools shared folders and clipboard, LCOS#92); see `docs/lcos39-build.md` and `docs/config-lcos38-to-lcos39.diff`
+- `configs/lunduke-7.3.10-lcos40.config` — current Kconfig for LCOS 1.1 (in development): Linux 7.3.10 LTS, lcos39 carried forward (opt-in `CONFIG_ZSWAP=y` LCOS#218, `CONFIG_VIRTIO_VSOCKETS=m` LCOS#92) plus 12 controller rumble force-feedback flags (`PLAYSTATION_FF`, `NINTENDO_FF`, `SONY_FF`, `STEAM_FF`, `THRUSTMASTER_FF`, `LOGIG940_FF`, `NVIDIA_SHIELD_FF`, `DRAGONRISE_FF`, `HOLTEK_FF`, `GREENASIA_FF`, `SMARTJOYPLUS_FF`, `ZEROPLUS_FF`), `CONFIG_NTFS3_LZX_XPRESS=y`, `CONFIG_SND_VIRTIO=m`, `CONFIG_HFSPLUS_FS=m`, and `CONFIG_HW_RANDOM_VIRTIO=m`; see `docs/lcos40-build.md` and `docs/config-lcos39-to-lcos40.diff`
+- `configs/lunduke-7.3.8-lcos39.config` — previous (unbuilt) Kconfig for LCOS 1.1 (in development): the lcos38 config plus `CONFIG_ZSWAP=y` (compressed cache for swap pages, LCOS#218), off by default (`ZSWAP_DEFAULT_ON` not set, opt in with `zswap.enabled=1`), with the upstream default compressor lzo and `CONFIG_ZSMALLOC` moved from m to y because built-in zswap selects it, plus `CONFIG_VIRTIO_VSOCKETS=m` (virtio transport for Virtual Sockets, module `vmw_vsock_virtio_transport`, for Parallels Tools shared folders and clipboard, LCOS#92); see `docs/lcos39-build.md` and `docs/config-lcos38-to-lcos39.diff`
 - `configs/lunduke-7.3.8-lcos38.config` — previous Kconfig for LCOS 1.1 (in development): the lcos37 config plus a 391-line hardware enablement fragment (`docs/lcos38-candidates.config`): Cirrus CS42L43 pinctrl/SPI and CS35L56 I2C (Dell XPS 13 audio), SDCA class, Intel IPU7 and AMD ISP4 cameras, AMD XDNA NPU, laptop platform/HID/sensor drivers, EXTCON/PWM/GPIO keys, PCIe AER/DPC, i2c-dev, NTSYNC, USB-C, Wi-Fi and Ethernet drivers; see `docs/lcos38-build.md` and `docs/config-lcos37-to-lcos38.diff`
 - `configs/lunduke-7.3.8-lcos37.config` — previous Kconfig for LCOS 1.1 (in development): the lcos36 config plus `CONFIG_CRYPTO_RMD160=m` (RIPEMD-160, so VeraCrypt/TrueCrypt containers open through tcplay and cryptsetup tcrypt) and nothing else; see `docs/lcos37-build.md` and `docs/config-lcos36-to-lcos37.diff`
 - `configs/lunduke-7.3.8-lcos36.config` — previous Kconfig for LCOS 1.1 (in development): Linux 7.3.8 stable update, lcos35 carried forward with `make olddefconfig` and no option changes (only `PHY_GOOGLE_USB`, which was off, left the tree, plus toolchain probe lines); see `docs/lcos36-build.md` and `docs/config-lcos35-to-lcos36.diff`
