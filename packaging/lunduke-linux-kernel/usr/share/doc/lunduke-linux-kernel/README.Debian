@@ -1,9 +1,19 @@
 Lunduke's Linux Kernel (lunduke-linux-kernel)
 =============================================
 
-Metapackage for linux-image-7.3.8-lunduke (ABI lcos39, LCOS 1.1
+Metapackage for linux-image-7.3.10-lunduke (ABI lcos40, LCOS 1.1
 development). Recommends matching headers.
 
+lcos40: upstream Linux 7.3.10 (LTS). New kernel release string
+7.3.10-lunduke, so new package names (linux-image-7.3.10-lunduke,
+linux-headers-7.3.10-lunduke) that install beside 7.3.8-lunduke.
+Carries forward the unbuilt lcos39 config (opt-in CONFIG_ZSWAP=y for
+LCOS#218, CONFIG_VIRTIO_VSOCKETS=m for Parallels Tools LCOS#92) and
+adds controller rumble force-feedback flags (PLAYSTATION_FF, NINTENDO_FF,
+SONY_FF, STEAM_FF, THRUSTMASTER_FF, LOGIG940_FF, NVIDIA_SHIELD_FF,
+DRAGONRISE_FF, HOLTEK_FF, GREENASIA_FF, SMARTJOYPLUS_FF, ZEROPLUS_FF),
+CONFIG_NTFS3_LZX_XPRESS=y, CONFIG_SND_VIRTIO=m, CONFIG_HFSPLUS_FS=m,
+and CONFIG_HW_RANDOM_VIRTIO=m. No source patches. No Forced Rust.
 lcos39: same upstream Linux 7.3.8 as lcos38, plus CONFIG_ZSWAP=y (LCOS#218),
 off by default (ZSWAP_DEFAULT_ON not set); enable with zswap.enabled=1 on the
 kernel command line. CONFIG_ZSMALLOC goes from m to y (selected by zswap).
@@ -54,7 +64,7 @@ LCOS 0.8 ISOs shipped 7.2.6-lcos12 (that config stays frozen). lcos13
 through lcos17 stay frozen. This metapackage is the lcos23
 revision of the same 7.2.6-lunduke image name. On older LCOS releases
 that still ship a Distro/Devuan kernel, install from the apt overlay,
-reboot, and pick 7.3.8-lunduke in GRUB (or set it once).
+reboot, and pick 7.3.10-lunduke in GRUB (or set it once).
 
   sudo apt update
   sudo apt install lunduke-linux-kernel

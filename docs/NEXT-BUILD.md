@@ -2,6 +2,20 @@
 
 | Item | Value |
 |------|--------|
+| Version | `7.3.10-lcos40` (LCOS 1.1, in development); metapackage `7.3.10-lcos40` |
+| Upstream | Linux 7.3.10 LTS |
+| Config | `configs/lunduke-7.3.10-lcos40.config` |
+| Why | Move LCOS 1.1 to Linux 7.3.10 LTS (editor 2026-12-22), carrying forward unbuilt lcos39 (`CONFIG_ZSWAP=y` opt-in LCOS#218, `CONFIG_VIRTIO_VSOCKETS=m` LCOS#92) plus 12 controller rumble FF flags, `CONFIG_NTFS3_LZX_XPRESS=y`, `CONFIG_SND_VIRTIO=m`, `CONFIG_HFSPLUS_FS=m`, and `CONFIG_HW_RANDOM_VIRTIO=m` |
+| Delta | `docs/config-lcos39-to-lcos40.diff` |
+| Build notes | `docs/lcos40-build.md` |
+| Base | lcos39 (`configs/lunduke-7.3.8-lcos39.config`, unbuilt, LCOS 1.1) |
+
+**lcos40 on lcos39.** New kernel release `7.3.10-lunduke`, so package names change to `linux-image-7.3.10-lunduke` and `linux-headers-7.3.10-lunduke` (install beside `7.3.8-lunduke`). All 16 new options plus lcos39's `CONFIG_ZSWAP=y` (off by default) and `CONFIG_VIRTIO_VSOCKETS=m` stick cleanly after `make olddefconfig` on Linux 7.3.10. Built and verified (1564 modules, `EXIT 0`, `/boot/config-7.3.10-lunduke` byte-identical). No source patches. No Forced Rust. LCOS 1.0.x (`7.2.15-lcos33`) untouched.
+
+## Previous: 7.3.8-lcos39 (unbuilt)
+
+| Item | Value |
+|------|--------|
 | Version | `7.3.8-lcos39` (LCOS 1.1, in development); metapackage `7.3.8-lcos39` |
 | Upstream | Linux 7.3.8 (same as lcos36/lcos37/lcos38) |
 | Config | `configs/lunduke-7.3.8-lcos39.config` |
